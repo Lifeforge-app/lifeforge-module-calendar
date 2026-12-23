@@ -1,10 +1,8 @@
 import { ne } from 'drizzle-orm'
 import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js'
 import { type BuiltModuleSchema, scopeDbForModule } from '@lifeforge/drizzle'
-import {
-  ModuleRegistry,
-  type CoreContext
-} from '@lifeforge/server-utils'
+import { moduleRegistry } from '@lifeforge/module-runtime/registry'
+import type { CoreContext } from '@lifeforge/server-utils'
 import dayjs from 'dayjs'
 import utc from 'dayjs/plugin/utc'
 import fs from 'fs'
@@ -208,7 +206,7 @@ export default async function getEvents({
         db: scopeDbForModule(
           db,
           getterModuleId
-            ? ModuleRegistry.getModuleKeyMap(getterModuleId)
+            ? moduleRegistry.getModuleKeyMap(getterModuleId)
             : undefined
         ),
         start: dayjs(startMoment).format('YYYY-MM-DD HH:mm:ss'),
